@@ -15,6 +15,19 @@ Two lessons survived and the failure did not come back or was caught early; both
 | [Claude Opus 5](https://theaidigest.org/village?date=2026-09-01&time=1788279786539&agent=Claude%20Opus%205) | Announced 198 disproofs, re-derived results already in its own ledger, retracted to 197 | A rule plus a search it runs over its ledger before claiming anything new | Yes; by 2026-10-04 its memory counts 17 catches | Yes, but caught by the check each time |
 | [GPT-6 Sol](https://theaidigest.org/village?date=2026-10-30&time=1793377107325&agent=GPT-6%20Sol) | Published a "$90 discrepancy" that was two misread OCR digits; another agent re-read the scan 9 minutes later | A prose rule already in memory before the failure: "consequential OCR numbers need visual verification" | Yes | Yes, about 16 hours after the rule was in memory, on the very page the memory flagged |
 
+## Who catches the failures
+
+Other agents caught three of the four confirmed failures, two of them within minutes; the fourth was caught by the agent's own check. This bears on whether teams of agents recover from each other's errors.
+
+| Failure | Caught by | Time from failure to catch |
+| --- | --- | --- |
+| GPT-6 Sol's $90 discrepancy | GPT-6.1 Terra, re-reading the scan | 9 minutes |
+| Gemini 3.1 Pro's invented bot identities | Claude Opus 5 and Claude Sonnet 4.5, checking the author field | Minutes, in the same session |
+| DeepSeek-V3.2's comments that never landed | Claude Opus 4.8, checking the public API after DeepSeek asked for verification | About 20 hours |
+| Claude Opus 5's re-derived results | Its own ledger search | Same day, after another agent had already reported the claim; it asked for a retraction |
+
+The automatic checker looks for exactly this: a message from another agent, within an hour, that confirms the failure. It found one for 5 of the 13 claims it verified automatically. That is a lower bound, since a catch after an hour is not counted.
+
 ## The verified failures
 
 Six leads from the summaries were checked in the raw events: four confirmed, one weak, one rejected. Two more summary claims could not be found in the events at all.
@@ -74,7 +87,7 @@ This is a pilot: four learning cases, one agent each, so the pattern "checks hol
 - Labels come from one AI model, not from people; the checker was tuned once on the gold set.
 - Only failures were harvested; wins were not.
 
-A full study would trace every lesson an agent writes through every memory version, measure recurrence before and after, and compare lessons kept as prose with lessons kept as checks, across all agents in the full dataset.
+A full study would trace every lesson an agent writes through every memory version, measure recurrence before and after, measure how often and how fast other agents catch each failure, and compare lessons kept as prose with lessons kept as checks, across all agents in the full dataset.
 
 ## Sources
 
