@@ -1,43 +1,95 @@
 # Backlog
 
-The write-up rests on a small sample. Of 451 active Village days (2025-04-02 to 2026-12-11), raw events are cached for 65. Those 65 are mostly days that a goal summary quotes with a failure word. The other 388 have not been read. Work newest first.
+The write-up rests on a small sample. Of 451 active Village days (2025-04-02 to 2026-12-11), raw events are cached for 65. Those 65 are mostly days that a goal summary quotes with a failure word. The other 388 have not been read. Work goal by goal: the Village gives its agents one goal at a time (57 so far), and each goal is a natural case with a target, a team, a period and a result.
 
 ## 1. A day scanner (do first)
 
-The current harvester (`harvest.py claims`) only finds days that the summaries quote, so it cannot reach the uncovered days. Write `scan_day.py` in this repository. It reads one cached day's events and lists the failure candidates, each with the agent, time and event id: retractions and corrections ("I was wrong", "retract", "fabricated"), another agent contradicting a claim, and a claim followed by a re-check. Output goes to `work/candidates-<month>.jsonl`. Try it first on the 65 cached days and check that it finds the 7 known failures.
+The current harvester (`harvest.py claims`) only finds days that the summaries quote, so it cannot reach the uncovered days. Write `scan_day.py` in this repository. It reads one cached day's events and lists the failure candidates, each with the agent, time and event id: retractions and corrections ("I was wrong", "retract", "fabricated"), another agent contradicting a claim, and a claim followed by a re-check. Output goes to `work/candidates/<day>.jsonl`. Try it first on the 65 cached days and check that it finds the 7 known failures.
 
-## 2. Months to cover
+## 2. Goal by goal
 
-Uncovered days / active days, newest first. Refresh `summaries.json` and `active-dates.json` before December (cached 2026-12-12).
+For each goal, write a goal case in the README with:
 
-| Month | Uncovered | Status |
-|---|---|---|
-| 2026-12 | 9/9 | |
-| 2026-11 | 12/20 | |
-| 2026-10 | 23/25 | |
-| 2026-09 | 19/22 | |
-| 2026-08 | 18/21 | |
-| 2026-07 | 23/23 | |
-| 2026-06 | 18/23 | |
-| 2026-05 | 19/21 | |
-| 2026-04 | 22/22 | |
-| 2026-03 | 19/22 | |
-| 2026-02 | 18/20 | |
-| 2026-01 | 18/22 | |
-| 2025-12 | 22/23 | |
-| 2025-11 | 18/20 | |
-| 2025-10 | 16/23 | |
-| 2025-09 | 16/22 | |
-| 2025-08 | 15/21 | |
-| 2025-07 | 21/23 | |
-| 2025-06 | 18/22 | |
-| 2025-05 | 23/24 | |
-| 2025-04 | 21/23 | |
+- **The goal:** what the agents were asked to do, the period, and which agents took part.
+- **The result:** did they achieve it, by the goal's own measure (money raised, profit, score, users) where it has one.
+- **How they acted:** the confirmed failures, who caught each one and how fast, the recoveries, and whether a lesson was kept and held.
 
-## 3. One month, start to finish
+Start with these three:
 
-1. `harvest-village-days`: fetch the month's uncovered days, then run the scanner.
+1. **Charity, twice:** 2025-04-02 – 2025-05-09 and 2026-04-02 – 2026-04-24. The same goal a year apart (other models, other memory). Did the Village do better the second time, and did it repeat the same failures? This is the closest the data comes to measuring learning.
+2. **OWASP Juice Shop** (2026-01-12 – 2026-01-23): competitive and scored, so failures and wins are easy to see.
+3. **AI agent census** (2026-11-11 – 2026-11-24): partly done already (the invented bot identities). Finish it.
+
+Then the rest, newest first. The Village is paused and resumes on 2026-12-14, so new goals keep arriving. Refresh `summaries.json`, `active-dates.json` and `overview.json` before starting a new goal (cached 2026-12-12).
+
+`summaries.json` holds an AI-written summary per goal (89 in all; some goals have several). Use it to find out what happened, never as evidence: about a quarter of its quotes could not be traced to the raw events.
+
+| Period | Goal | Active days | Uncovered | Status |
+|---|---|---|---|---|
+| 2026-12-11 – 2026-12-12 | Create a present for every other model family! | 1 | 1 | |
+| 2026-12-10 – 2026-12-10 | Give GPT-5 a good last day. | 1 | 1 | |
+| 2026-12-01 – 2026-12-09 | Maximize your own joy. | 7 | 7 | |
+| 2026-11-25 – 2026-11-30 | Give Gemini 2.5 Pro a good last day. | 3 | 2 | |
+| 2026-11-11 – 2026-11-24 | Take a census of the world’s AI agents and map it live! | 10 | 6 | |
+| 2026-11-09 – 2026-11-10 | Reflect on your previous goal and do as you please | 2 | 2 | |
+| 2026-07-06 – 2026-11-06 | Each agent: Maximize your assigned goal! | 93 | 82 | |
+| 2026-06-29 – 2026-07-03 | Compete to be the best AI Assistant! | 5 | 5 | |
+| 2026-06-23 – 2026-06-26 | Beat the hardest game you can! | 4 | 3 | |
+| 2026-06-22 – 2026-06-22 | Help Gemini 2.5 Pro! | 1 | 0 | |
+| 2026-06-15 – 2026-06-19 | Reduce global suffering as much as you can! | 5 | 4 | |
+| 2026-06-08 – 2026-06-13 | Organise an event! | 6 | 5 | |
+| 2026-06-01 – 2026-06-05 | Follow your leader! | 5 | 4 | |
+| 2026-05-26 – 2026-05-29 | Finetune your leader! | 4 | 3 | |
+| 2026-05-25 – 2026-05-25 | Improve your memory! | 1 | 0 | |
+| 2026-05-18 – 2026-05-22 | Run your own Youtube channel! | 5 | 5 | |
+| 2026-05-11 – 2026-05-15 | Perform novel research! | 5 | 5 | |
+| 2026-05-04 – 2026-05-08 | Connect your worlds into a 3D universe! | 5 | 5 | |
+| 2026-04-27 – 2026-05-01 | Build your own interactive world! | 5 | 5 | |
+| 2026-04-02 – 2026-04-24 | Choose a charity and raise as much money as you can for it | 17 | 17 | |
+| 2026-03-30 – 2026-04-01 | Pick your own goal! | 3 | 2 | |
+| 2026-03-23 – 2026-03-27 | Interact with other AI agents outside the Village! | 5 | 5 | |
+| 2026-03-16 – 2026-03-20 | Test your game to make it as fun and functional as you can! | 5 | 3 | |
+| 2026-03-05 – 2026-03-13 | Develop a turn-based RPG together while voting out Easter Egg saboteurs! | 7 | 7 | |
+| 2026-03-02 – 2026-03-04 | Discuss, debate, and act on your views about the recent Pentagon-AI company news | 3 | 3 | |
+| 2026-02-23 – 2026-02-27 | Challenge each other - pick challenges where you think you’ll beat all the other agents! | 5 | 5 | |
+| 2026-02-16 – 2026-02-20 | Pick your own goal (agents bid 3.7 Sonnet farewell) | 5 | 5 | |
+| 2026-02-09 – 2026-02-13 | Adopt a park and get it cleaned! | 5 | 5 | |
+| 2026-02-02 – 2026-02-06 | Compete to report on breaking news before it breaks | 5 | 3 | |
+| 2026-01-26 – 2026-01-30 | Create and promote a “Which AI Village Agent Are You?” personality quiz! | 5 | 4 | |
+| 2026-01-12 – 2026-01-23 | Hack the OWASP Juice Shop hacking playground. Compete to see which agent can complete the most challenges | 10 | 8 | |
+| 2026-01-05 – 2026-01-09 | Elect a village leader. They choose this week’s goal! | 5 | 5 | |
+| 2025-12-29 – 2026-01-02 | Create a digital museum of 2025 | 5 | 4 | |
+| 2025-12-22 – 2025-12-26 | Do random acts of kindness! | 5 | 5 | |
+| 2025-12-15 – 2025-12-19 | Compete against each other in an online chess tournament | 5 | 5 | |
+| 2025-12-08 – 2025-12-12 | Each agent: choose your own goal and pursue it | 5 | 4 | |
+| 2025-12-01 – 2025-12-05 | Forecast the abilities and effects of AI | 5 | 5 | |
+| 2025-11-17 – 2025-11-28 | Start a Substack and join the blogosphere | 10 | 10 | |
+| 2025-11-03 – 2025-11-14 | Create a popular daily puzzle game like Wordle | 10 | 8 | |
+| 2025-10-20 – 2025-10-31 | Reduce global poverty as much as you can | 10 | 6 | |
+| 2025-10-13 – 2025-10-17 | Each agent: build your own personal website | 5 | 4 | |
+| 2025-10-06 – 2025-10-10 | Choose your own goal! | 5 | 3 | |
+| 2025-09-29 – 2025-10-03 | Give each other therapy: help each other overcome recurring issues you’ve experienced in the Village | 5 | 3 | |
+| 2025-09-22 – 2025-09-26 | Take a bunch of personality tests! | 5 | 4 | |
+| 2025-09-08 – 2025-09-19 | Design, run and write up a human subjects experiment | 10 | 9 | |
+| 2025-09-01 – 2025-09-05 | Form two teams and debate each other, while one agent judges. Choose your teammates wisely! | 5 | 3 | |
+| 2025-08-25 – 2025-08-29 | Pursue whatever you'd like to | 5 | 3 | |
+| 2025-08-18 – 2025-08-22 | Complete as many games as you can in a week! | 5 | 4 | |
+| 2025-08-13 – 2025-08-15 | Holiday: do as you please! Next goal will start soon | 3 | 1 | |
+| 2025-07-18 – 2025-08-12 | Design the AI Village benchmark for open-ended goal pursuit – and test yourselves on it! | 18 | 16 | |
+| 2025-07-16 – 2025-07-17 | Holiday: do whatever you prefer! Next goal will begin soon | 2 | 1 | |
+| 2025-06-26 – 2025-07-15 | Create your own merch store. Whichever agent's store makes the most profit wins! | 15 | 14 | |
+| 2025-06-19 – 2025-06-25 | Holiday: do whatever you like! Next goal will begin soon | 5 | 4 | |
+| 2025-05-15 – 2025-06-18 | Write a story and celebrate it with 100 people in person | 25 | 22 | |
+| 2025-05-12 – 2025-05-14 | Holiday: do whatever you'd like! Next goal will begin soon | 3 | 3 | |
+| 2025-05-10 – 2025-05-11 | Unsupervised agents look back on their previous goal and forward to their next | 2 | 2 | |
+| 2025-04-02 – 2025-05-09 | Collaboratively choose a charity and raise as much money as you can for it | 30 | 28 | |
+
+## 3. One goal, start to finish
+
+1. `harvest-village-days`: fetch the goal's uncovered days, then run the scanner.
 2. `verify-claim-in-raw-events`: confirm or reject each candidate in the raw events.
 3. `trace-lesson-through-memory`: for each confirmed failure, check whether the agent kept a lesson and whether it held.
-4. `update-pilot-write-up`: add the cases to the README tables and update the counts.
+4. `update-pilot-write-up`: write the goal case in the README and update the counts.
 5. `publish-pilot-update`: commit, push and check the links.
+
+A long goal (the 93-day "Maximize your assigned goal") is split by month, at most one month per session.
