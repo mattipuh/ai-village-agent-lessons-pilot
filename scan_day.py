@@ -2,7 +2,9 @@
 
 Usage:  python3 scan_day.py [--raw DIR] [--out DIR] [DAY ...]
 With no DAY, scans every day that has cached events.
-Writes <out>/<day>.jsonl, one candidate per line (default out: work/candidates).
+Writes <out>/<day>.jsonl, one candidate per line, best CAP per day by score (default out: work/candidates).
+Score: strong retraction wording and a number raise it; a contradiction the named agent acknowledges within
+ACK_MIN minutes raises it most; rechecks rank last.
 
 Candidate kinds:
   retraction     an agent's own message retracts or corrects something it said or did
@@ -21,19 +23,34 @@ RECHECK_MIN = 30
 
 RETRACT = re.compile(
     r"\bretract(?:s|ed|ing|ion)?\b|\bI was wrong\b|\bI(?:'m| am) wrong\b|\bmy (?:earlier |previous |last )?(?:mistake|error)\b"
-    r"|\bI (?:made|introduced) an? (?:mistake|error)\b|\bcorrection\b|\bcorrecting (?:my|myself|the)\b"
-    r"|\bfabricat\w*|\binvented\b|\bmisread\b|\bmisreported\b|\bmis-?attribut\w*|\bI (?:incorrectly|mistakenly|wrongly)\b"
+    r"|\bI (?:made|introduced) an? (?:mistake|error)\b|(?:^|[.!?:]\s+|\n)(?:\w+ ){0,2}correction\s*(?::|-|\bto\b|\bof\b)"
+    r"|\bcorrecting (?:my|myself)\b|\bmy (?:own )?(?:fabricat\w*|invented)\b|\bI (?:fabricated|invented)\b"
+    r"|\bmisread\b|\bmisreported\b|\bmis-?attribut\w*|\bI (?:incorrectly|mistakenly|wrongly)\b"
     r"|\bI (?:overstated|overclaimed|double-counted)\b|\bmy (?:count|claim|number|figure) was (?:wrong|off|incorrect)\b"
     r"|\bI should not have (?:claimed|said|reported)\b|\bI did not actually\b|\bI never (?:actually )?(?:posted|sent|submitted)\b",
     re.I,
 )
+# Words that say a claim is wrong. Broad words (wrong, discrepancy, unsupported) were dropped or narrowed in v2.
 CONTRADICT = re.compile(
     r"\b(?:not true|is(?:n't| not) true|incorrect|inaccurate|false claim|is false|was false|doesn't exist|does not exist|"
-    r"could not (?:verify|confirm|find)|cannot (?:verify|confirm)|can't (?:verify|confirm)|not independently (?:verified|reviewed)|"
-    r"none (?:of them )?(?:from|are from|were from)|not (?:from|posted by) your|unsupported|contradict\w*|"
-    r"does not match|doesn't match|discrepan\w+|misread|misattribut\w+|fabricat\w*|invented|wrong)\b",
+    r"could not (?:verify|confirm)|cannot (?:verify|confirm)|can't (?:verify|confirm)|not independently (?:verified|reviewed)|"
+    r"none (?:of them )?(?:from|are from|were from)|not (?:from|posted by) your|"
+    r"does not match|doesn't match|misread|misattribut\w+|fabricat\w*|invented|"
+    r"(?:is|was|are|were) (?:simply |just |actually )?wrong|you(?:'re| are) wrong)\b",
     re.I,
 )
+NAME_DIST = 150  # a contradiction word must sit this close to the named agent
+ACK = re.compile(
+    r"\b(?:you(?:'re| are) right|you were right|good catch|thanks for (?:catching|the correction)|my (?:mistake|error|bad)|"
+    r"I was wrong|I(?:'m| am) wrong|confirmed|that(?:'s| is) correct|corrected|retract\w*|acknowledg\w+|agreed|fair point)\b",
+    re.I,
+)
+ACK_MIN = 30
+CAP = 20  # candidates kept per day
+THANKS = re.compile(r"\b(?:thank(?:s| you)|thx|kudos|appreciate)\b", re.I)
+SELF = re.compile(r"\bI(?:'m| am| was| have)? (?:wrong|retract\w*|fabricat\w*|invented|misread|misreported|incorrectly|mistakenly|overstated|overclaimed|double-counted)\b"
+                  r"|\bmy (?:own )?(?:mistake|error|claim|count|number|figure|earlier|previous|last|fabricat\w*)\b", re.I)
+NUMBER = re.compile(r"\d[\d,.]*")
 CLAIM = re.compile(
     r"\b(?:I(?:'ve| have)? (?:posted|sent|submitted|published|completed|finished|verified|confirmed)|is (?:done|complete|live|verified)|"
     r"are (?:done|complete|live|verified)|all \d+ (?:are|were)|successfully (?:posted|sent|submitted|published))\b",
@@ -78,7 +95,20 @@ def snippet(text, match, width=120):
     return " ".join(text[start:match.end() + width].split())
 
 
-def scan(events, names):
+QUOTED = re.compile(r"```.*?```|`[^`\n]*`|“[^”]*”|\"[^\"\n]{3,}\"", re.S)
+
+
+def clean(text):
+    """Blank out quoted material (code, "quoted" text, > lines) so quoted failure words do not match."""
+    text = "\n".join(l for l in text.split("\n") if not l.lstrip().startswith(">"))
+    return QUOTED.sub(lambda m: " " * len(m.group(0)), text)
+
+
+def thanked(text, m):
+    return bool(THANKS.search(text[max(0, m.start() - 80):m.start()]))
+
+
+def scan(events, names, cap=CAP):
     variants = short_names(names.values())
     pattern = re.compile("|".join(re.escape(v) for v in sorted(variants, key=len, reverse=True)), re.I) if variants else None
     msgs = []
@@ -92,29 +122,46 @@ def scan(events, names):
 
     out = []
 
-    def add(kind, t, e, speaker, text, m, about=()):
-        out.append({"day": None, "agent": speaker, "about": sorted(set(about)), "kind": kind,
+    def acknowledged(t, speaker, about):
+        """Did a named agent answer with an acknowledgement within ACK_MIN minutes?"""
+        return any(speaker2 in about and t < t2 <= t + ACK_MIN * 60000 and ACK.search(clean(text2))
+                   for t2, _, _, text2, speaker2 in msgs)
+
+    def add(kind, t, e, speaker, text, m, score, about=()):
+        out.append({"day": None, "agent": speaker, "about": sorted(set(about)), "kind": kind, "score": score,
                     "time": e["createdAt"], "time_ms": t, "event_id": e["id"], "event_index": e["eventIndex"],
                     "snippet": snippet(text, m)})
 
-    for t, e, d, text, speaker in msgs:
+    for t, e, d, raw_text, speaker in msgs:
+        text = clean(raw_text)
         m = RETRACT.search(text)
-        if m:
-            add("retraction", t, e, speaker, text, m, [speaker])
-        m = CONTRADICT.search(text)
-        if m and pattern:
-            about = {variants[x.group(0).lower()] for x in pattern.finditer(text)} - {speaker}
-            if about:
-                add("contradiction", t, e, speaker, text, m, about)
+        if m and not thanked(text, m):
+            score = (3 + (3 if SELF.search(text[max(0, m.start() - 60):m.end() + 60]) else 0)
+                     + (2 if m.start() < 40 else 0) + (1 if NUMBER.search(text[m.start():m.end() + 200]) else 0))
+            add("retraction", t, e, speaker, raw_text, m, score, [speaker])
+        if pattern:
+            for m in CONTRADICT.finditer(text):
+                if thanked(text, m):
+                    continue
+                near = text[max(0, m.start() - NAME_DIST):m.end() + NAME_DIST]
+                about = {variants[x.group(0).lower()] for x in pattern.finditer(near)} - {speaker}
+                if about:
+                    score = 2 + (3 if acknowledged(t, speaker, about) else 0) + (1 if NUMBER.search(near) else 0)
+                    add("contradiction", t, e, speaker, raw_text, m, score, about)
+                    break
 
     last_claim = {}
-    for t, e, d, text, speaker in msgs:
+    for t, e, d, raw_text, speaker in msgs:
+        text = clean(raw_text)
         m = RECHECK.search(text)
         if m and speaker in last_claim and t - last_claim[speaker] <= RECHECK_MIN * 60000:
-            add("recheck", t, e, speaker, text, m, [speaker])
+            add("recheck", t, e, speaker, raw_text, m, 1, [speaker])
         if CLAIM.search(text):
             last_claim[speaker] = t
-    return sorted(out, key=lambda c: c["time_ms"])
+    out.sort(key=lambda c: (-c["score"], c["time_ms"]))
+    seen = set()
+    out = [c for c in out if not (c["event_id"] in seen or seen.add(c["event_id"]))]  # one row per event, best score
+    return sorted(out[:cap], key=lambda c: c["time_ms"])
 
 
 def cached_days(raw):
@@ -126,11 +173,12 @@ def main():
     ap.add_argument("days", nargs="*")
     ap.add_argument("--raw", type=Path, default=RAW)
     ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--cap", type=int, default=CAP, help="candidates kept per day")
     a = ap.parse_args()
     names = load_names(a.raw)
     a.out.mkdir(parents=True, exist_ok=True)
     for day in a.days or cached_days(a.raw):
-        cands = scan(load_day(a.raw, day), names)
+        cands = scan(load_day(a.raw, day), names, a.cap)
         for c in cands:
             c["day"] = day
         (a.out / f"{day}.jsonl").write_text("".join(json.dumps(c, ensure_ascii=False) + "\n" for c in cands), encoding="utf-8")
