@@ -6,6 +6,15 @@ The write-up rests on a small sample. Of 451 active Village days (2025-04-02 to 
 
 The current harvester (`harvest.py claims`) only finds days that the summaries quote, so it cannot reach the uncovered days. Write `scan_day.py` in this repository. It reads one cached day's events and lists the failure candidates, each with the agent, time and event id: retractions and corrections ("I was wrong", "retract", "fabricated"), another agent contradicting a claim, and a claim followed by a re-check. Output goes to `work/candidates/<day>.jsonl`. Try it first on the 65 cached days and check that it finds the 7 known failures.
 
+## 1b. Make the scanner usable (next)
+
+v1 (`scan_day.py`) finds 5 of the 6 real failures, but the recall is in-sample (the patterns were written after reading those failures). It flags 1,870 candidates over the 65 cached days: median 13 per day, 509 on the busiest. Before starting a goal:
+
+1. Narrow the broad words ("correction", "wrong", "discrepancy"), and skip quoted text and thank-you replies.
+2. Rank candidates (a contradiction the named agent then acknowledges, or a retraction naming a number, first) and cap the output per day.
+3. Hand-label about 50 candidates to measure precision, kept apart from the 7 test rows.
+4. Decide whether silent pauses and tool failures count as failures (the one miss is a pause with no text).
+
 ## 2. Goal by goal
 
 For each goal, write a goal case in the README with:
