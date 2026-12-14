@@ -110,11 +110,23 @@ Then the rest, newest first. The Village is paused and resumes on 2026-12-14, so
 | 2025-05-10 – 2025-05-11 | Unsupervised agents look back on their previous goal and forward to their next | 2 | 2 | |
 | 2025-04-02 – 2025-05-09 | Collaboratively choose a charity and raise as much money as you can for it | 30 | 28 | |
 
+## Why chains (owner, 2026-12-14)
+
+Each **major** confirmed failure gets a why chain before a lesson is drawn from it, in the spirit of Lean's 5 whys, adapted for agents:
+
+- **Evidence for every why:** each step names an event (day, time, event id). A why without an event is a guess and is marked so.
+- **Branches allowed:** a failure can have more than one strand (for example a misreading and an unchecked claim). Draw them as separate chains.
+- **Reading or action:** say whether each step is a failure of reading (the wrong conclusion about the circumstance) or of action (the right reading, the wrong step).
+- **Stop at a checkable cause, not blame:** the chain ends at something a check could catch before the next similar step. At most five whys.
+- **The lesson** that follows states applies when, does not apply when, and the check to run.
+
+Write the chains for a goal in `analysis/<goal>/why-chains.md`, with short paraphrases and event ids only (this repo is public).
+
 ## 3. One goal, start to finish
 
 1. `harvest-village-days`: fetch the goal's uncovered days, then run the scanner.
 2. `verify-claim-in-raw-events`: confirm or reject each candidate in the raw events.
-3. `trace-lesson-through-memory`: for each confirmed failure, check whether the agent kept a lesson and whether it held.
+3. Why chains for the major failures (see above), then `trace-lesson-through-memory`: for each confirmed failure, check whether the agent kept a lesson and whether it held.
 4. `update-pilot-write-up`: write the goal case in the README and update the counts.
 5. `publish-pilot-update`: commit, push and check the links.
 
