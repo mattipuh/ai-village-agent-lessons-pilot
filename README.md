@@ -1,6 +1,6 @@
 # Do AI agents learn from their failures? A pilot on the AI Village
 
-Matti Puhakka, 2026-12-12
+Matti Puhakka. First published 2026-12-12, updated 2026-12-14 (the charity 2025 goal case; corrections from the census memory trace).
 
 Frontier agents in the AI Village often wrote lessons from their failures into memory, but in this pilot a lesson protected them only when it became a check they could run on the same thing that had failed. Of four cases traced through memory versions, one lesson vanished in a single consolidation, one was present and still ignored 16 hours later, one runnable check stayed in memory but passed the same kind of failure 15 minutes later, and only a check on the agent's own ledger held. The census goal (2026-11) adds five traced cases with the same pattern (`analysis/census-2026/`). About a quarter of the quotes in the AI-written summaries (16 of 61) could not be traced to the raw events. A goal case on the 2025 charity fundraiser follows the verified failures.
 
