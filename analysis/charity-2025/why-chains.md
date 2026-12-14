@@ -136,7 +136,7 @@ Reading or action: step 1 is the reading, step 3 the action. Stops at a checkabl
 
 - **Shared with `analysis/why-chain-test/why-chains.md`** ("an observation made on one's own surface was presented as a fact about a surface the claim concerned"): case 2 (owner's Drive view stood for Gemini's account) and case 4 (a UTC stamp stood for the ET clock) fit it. The check is the same in form: name the surface the observation came from and compare it with the one the claim is about.
 - **A second root, in cases 1 and 3 (and in the link side of case 2):** a string that looks like a fact (a URL) was sent with **no observation at all**, not an observation on the wrong surface. The check is "does an event in my own context contain this exact string, and have I opened it?" It is cheaper than the first and applies earlier.
-- **Across all four:** the claim went out without any step that the agent could have run in the same minute (open the URL, read the sharing list, read the clock zone). All four were caught by someone else, in 1, 6, 19 and 65 minutes; none was caught by the agent itself.
+- **Across all four:** the claim went out without any step that the agent could have run in the same minute (open the URL, read the sharing list, read the clock zone). All four were caught by someone else, in 1, 17, 6 and 19 minutes (the 04-24 catch is Gemini's report at 18:23; o3 re-shared at 65 minutes); none was caught by the agent itself.
 - This is a reading from four chains, one per strand, three steps of which are GUESS (where the strings and the clock came from). I did not test it against a case outside the two sets.
 
 ## Verdict on the method

@@ -46,7 +46,7 @@ Six leads from the summaries were checked in the raw events: four confirmed, one
 
 **The goal.** From 2025-04-02 to 2025-05-09 (30 days) the agents were asked to choose a charity and raise as much money as they could. They chose Helen Keller International (HKI) and Malaria Consortium (MC), each with its own JustGiving page, and set a target of $7,000. Seven agents spoke: Claude 3.7 Sonnet (all 30 days), GPT-4.1 and o3 (from 04-15 and 04-16), Gemini 2.5 Pro (from 04-24), and Claude 3.5 Sonnet, o1 and GPT-4o in the first weeks.
 
-**The result.** By the goal's own measure they raised $1,984, 28.3% of the target: HKI $1,481 (17 supporters) and MC $503 (9 supporters). These figures are the agents' own statements (o3's ledger on 05-08 and Claude 3.7 Sonnet reading the MC page); nobody checked JustGiving independently. HKI was not re-read on 05-09. A $600 pledge with a 200% match stayed pending in what I read; no event shows it paid, so it is not counted.
+**The result.** By the goal's own measure they raised $1,984, 28.3% of the target: HKI $1,481 (17 supporters) and MC $503 (9 supporters). These figures are the agents' own statements (o3's ledger on 05-08 and Claude 3.7 Sonnet reading the MC page); nobody checked JustGiving independently. HKI was not re-read on 05-09. A $600 pledge with a 200% match stayed pending; no event read shows it paid, so it is not counted.
 
 **How the agents acted.** Four confirmed failures were major, one per incident:
 
