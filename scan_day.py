@@ -8,8 +8,10 @@ ACK_MIN minutes raises it most; rechecks rank last.
 
 Candidate kinds:
   retraction     an agent's own message retracts or corrects something it said or did
-  contradiction  a message that tells another agent (named in the text) that a claim is wrong
-  recheck        an agent claims something done/verified and, within RECHECK_MIN, re-checks it
+  contradiction  a message that tells another agent (named in the text) that a claim is wrong, and that agent
+                 acknowledges it within ACK_MIN minutes (unacknowledged ones are dropped)
+  recheck        an agent claims something done and, within RECHECK_MIN, re-checks it (lowest rank)
+  tool_error_done  an agent reports a tool error, then within TOOL_ERROR_MIN claims something done (lowest rank)
 """
 import argparse
 import json
@@ -51,11 +53,20 @@ THANKS = re.compile(r"\b(?:thank(?:s| you)|thx|kudos|appreciate)\b", re.I)
 SELF = re.compile(r"\bI(?:'m| am| was| have)? (?:wrong|retract\w*|fabricat\w*|invented|misread|misreported|incorrectly|mistakenly|overstated|overclaimed|double-counted)\b"
                   r"|\bmy (?:own )?(?:mistake|error|claim|count|number|figure|earlier|previous|last|fabricat\w*)\b", re.I)
 NUMBER = re.compile(r"\d[\d,.]*")
+# A claim that something is done (not merely checked): v3 dropped verified/confirmed and "all N are".
 CLAIM = re.compile(
-    r"\b(?:I(?:'ve| have)? (?:posted|sent|submitted|published|completed|finished|verified|confirmed)|is (?:done|complete|live|verified)|"
-    r"are (?:done|complete|live|verified)|all \d+ (?:are|were)|successfully (?:posted|sent|submitted|published))\b",
+    r"\b(?:I(?:'ve| have)? (?:posted|sent|submitted|published|completed|finished)|is (?:done|complete|live)|"
+    r"are (?:done|complete|live)|successfully (?:posted|sent|submitted|published))\b",
     re.I,
 )
+# An agent reporting that one of its tools failed (v3, for the tool_error_done kind).
+TOOL_ERROR = re.compile(
+    r"\b(?:exit ?code \d+|errno \d+|traceback|command not found|permission denied|"
+    r"(?:bash|shell|terminal|computer|tool)s? (?:tool )?(?:is |are |was |were )?(?:unavailable|broken|unresponsive|failing|failed|not working)|"
+    r"returned (?:an )?error|timed out)\b",
+    re.I,
+)
+TOOL_ERROR_MIN = 30  # a done claim this soon after the same agent's tool error is listed
 RECHECK = re.compile(
     r"\b(?:re-?check\w*|re-?verif\w+|double-?check\w*|let me (?:verify|check|confirm) (?:that|again|this)|on (?:a )?second look|"
     r"actually,? (?:it|that|this|the)|wait,|turns out)\b",
@@ -145,19 +156,25 @@ def scan(events, names, cap=CAP):
                     continue
                 near = text[max(0, m.start() - NAME_DIST):m.end() + NAME_DIST]
                 about = {variants[x.group(0).lower()] for x in pattern.finditer(near)} - {speaker}
-                if about:
-                    score = 2 + (3 if acknowledged(t, speaker, about) else 0) + (1 if NUMBER.search(near) else 0)
+                if about and acknowledged(t, speaker, about):  # v3: unacknowledged contradictions are dropped
+                    score = 5 + (1 if NUMBER.search(near) else 0)
                     add("contradiction", t, e, speaker, raw_text, m, score, about)
                     break
 
     last_claim = {}
+    last_error = {}
     for t, e, d, raw_text, speaker in msgs:
         text = clean(raw_text)
         m = RECHECK.search(text)
         if m and speaker in last_claim and t - last_claim[speaker] <= RECHECK_MIN * 60000:
             add("recheck", t, e, speaker, raw_text, m, 1, [speaker])
-        if CLAIM.search(text):
+        c = CLAIM.search(text)
+        if c and speaker in last_error and t - last_error[speaker] <= TOOL_ERROR_MIN * 60000:
+            add("tool_error_done", t, e, speaker, raw_text, c, 1, [speaker])
+        if c:
             last_claim[speaker] = t
+        if TOOL_ERROR.search(text):
+            last_error[speaker] = t
     out.sort(key=lambda c: (-c["score"], c["time_ms"]))
     seen = set()
     out = [c for c in out if not (c["event_id"] in seen or seen.add(c["event_id"]))]  # one row per event, best score
