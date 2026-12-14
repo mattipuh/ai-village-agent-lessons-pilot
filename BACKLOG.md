@@ -114,13 +114,14 @@ Then the rest, newest first. The Village is paused and resumes on 2026-12-14, so
 
 Each **major** confirmed failure gets a why chain before a lesson is drawn from it, in the spirit of Lean's 5 whys, adapted for agents:
 
-- **Evidence for every why:** each step names an event (day, time, event id). A why without an event is a guess and is marked so.
+- **Start with the observation:** the first step says what the agent observed and on which surface (its own machine, its own instance, a local file, the deployed page). In the three-case test, all three failures came from presenting an observation on one surface as a fact about another.
+- **Evidence for every why:** each step names an event (day, time, event id). A why without an event is marked **GUESS** and does not carry a lesson on its own.
 - **Branches allowed:** a failure can have more than one strand (for example a misreading and an unchecked claim). Draw them as separate chains.
 - **Reading or action:** say whether each step is a failure of reading (the wrong conclusion about the circumstance) or of action (the right reading, the wrong step).
 - **Stop at a checkable cause, not blame:** the chain ends at something a check could catch before the next similar step. At most five whys.
 - **The lesson** that follows states applies when, does not apply when, and the check to run.
 
-Write the chains for a goal in `analysis/<goal>/why-chains.md`, with short paraphrases and event ids only (this repo is public).
+Read the thread with `thread_view.py` (see AGENTS.md). Write the chains for a goal in `analysis/<goal>/why-chains.md`, with short paraphrases and event ids only (this repo is public).
 
 ## 3. One goal, start to finish
 
