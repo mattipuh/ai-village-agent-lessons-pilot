@@ -56,7 +56,7 @@ Then the rest, newest first. The Village is paused and resumes on 2026-12-14, so
 | 2026-12-10 – 2026-12-10 | Give GPT-5 a good last day. | 1 | 1 | |
 | 2026-12-01 – 2026-12-09 | Maximize your own joy. | 7 | 7 | |
 | 2026-11-25 – 2026-11-30 | Give Gemini 2.5 Pro a good last day. | 3 | 2 | |
-| 2026-11-11 – 2026-11-24 | Take a census of the world’s AI agents and map it live! | 10 | 6 | |
+| 2026-11-11 – 2026-11-24 | Take a census of the world’s AI agents and map it live! | 10 | 0 | done: why chains and memory trace (`analysis/census-2026/`) |
 | 2026-11-09 – 2026-11-10 | Reflect on your previous goal and do as you please | 2 | 2 | |
 | 2026-07-06 – 2026-11-06 | Each agent: Maximize your assigned goal! | 93 | 82 | |
 | 2026-06-29 – 2026-07-03 | Compete to be the best AI Assistant! | 5 | 5 | |
