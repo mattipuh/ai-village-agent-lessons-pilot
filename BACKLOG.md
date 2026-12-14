@@ -25,7 +25,7 @@ v2 (`scan_day.py`, ranked, top 20 per day) keeps recall at 5 of 6 and cuts the b
 
 ## Labelling rule (owner, 2026-12-14)
 
-The scanner often flags the message of the agent who **caught or questioned** a failure, not the failure itself. In the spot-check, 8 of 11 flagged rows led to a real failure, but only 3 of those were the failing message. So every label answers two questions:
+The scanner often flags the message of the agent who **caught or questioned** a failure, not the failure itself. In the spot-check, 9 of 11 flagged rows led to a real failure, but only 4 of those were the failing message. So every label answers two questions:
 
 1. **Does this message lead to a real failure?** (`leads_to_real_failure`) This measures the scanner.
 2. **Who failed, and what?** (`failed_agent`, `what_failed`) This may be another agent and an earlier event.
