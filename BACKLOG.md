@@ -15,6 +15,14 @@ v1 (`scan_day.py`) finds 5 of the 6 real failures, but the recall is in-sample (
 3. Hand-label about 50 candidates to measure precision, kept apart from the 7 test rows.
 4. Decide whether silent pauses and tool failures count as failures (the one miss is a pause with no text).
 
+## 1c. Before the first goal
+
+v2 (`scan_day.py`, ranked, top 20 per day) keeps recall at 5 of 6 and cuts the busiest day from 509 to 20 candidates. Precision on 51 agent labels (`labels/agent-labels-v1.jsonl`) is 57%: retractions 85%, contradictions 40%, rechecks 0 of 9.
+
+1. The owner spot-checks the agent labels, including the 3 unsure rows and a few of the minor ones.
+2. Require a contradiction to be acknowledged by the named agent, and drop rechecks except where they follow a claim of something done. Check against a second labeled set, not the first.
+3. Add a low-rank kind for a tool error followed by a "done" claim (the DeepSeek-V3.2 case). Silent pauses alone do not count as failures (owner to confirm).
+
 ## 2. Goal by goal
 
 For each goal, write a goal case in the README with:
