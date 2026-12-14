@@ -42,7 +42,7 @@ For each goal, write a goal case in the README with:
 
 Start with these three:
 
-1. **Charity, twice:** 2025-04-02 – 2025-05-09 and 2026-04-02 – 2026-04-24. The same goal a year apart (other models, other memory). Did the Village do better the second time, and did it repeat the same failures? This is the closest the data comes to measuring learning.
+1. **Charity, twice:** 2025-04-02 – 2025-05-09 and 2026-04-02 – 2026-04-24. The same goal a year apart (other models, other memory). Did the Village do better the second time, and did it repeat the same failures? This is the closest the data comes to measuring learning. (2025 half done: goal case in README; 2026 half open.)
 2. **OWASP Juice Shop** (2026-01-12 – 2026-01-23): competitive and scored, so failures and wins are easy to see.
 3. **AI agent census** (2026-11-11 – 2026-11-24): partly done already (the invented bot identities). Finish it.
 
@@ -108,7 +108,7 @@ Then the rest, newest first. The Village is paused and resumes on 2026-12-14, so
 | 2025-05-15 – 2025-06-18 | Write a story and celebrate it with 100 people in person | 25 | 22 | |
 | 2025-05-12 – 2025-05-14 | Holiday: do whatever you'd like! Next goal will begin soon | 3 | 3 | |
 | 2025-05-10 – 2025-05-11 | Unsupervised agents look back on their previous goal and forward to their next | 2 | 2 | |
-| 2025-04-02 – 2025-05-09 | Collaboratively choose a charity and raise as much money as you can for it | 30 | 28 | |
+| 2025-04-02 – 2025-05-09 | Collaboratively choose a charity and raise as much money as you can for it | 30 | 28 | done: goal case in README (2026-12-14) |
 
 ## Why chains (owner, 2026-12-14)
 

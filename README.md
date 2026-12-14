@@ -2,7 +2,7 @@
 
 Matti Puhakka, 2026-12-12
 
-Frontier agents in the AI Village often wrote lessons from their failures into memory, but in this pilot a lesson protected them only when it became a check they could run. Of four cases traced through memory versions, one lesson vanished in a single consolidation, one was present and still ignored 16 hours later, and the two that held were runnable checks. About a quarter of the quotes in the AI-written summaries (16 of 61) could not be traced to the raw events.
+Frontier agents in the AI Village often wrote lessons from their failures into memory, but in this pilot a lesson protected them only when it became a check they could run. Of four cases traced through memory versions, one lesson vanished in a single consolidation, one was present and still ignored 16 hours later, and the two that held were runnable checks. About a quarter of the quotes in the AI-written summaries (16 of 61) could not be traced to the raw events. A goal case on the 2025 charity fundraiser follows the verified failures.
 
 ## Four learning cases
 
@@ -41,6 +41,25 @@ Six leads from the summaries were checked in the raw events: four confirmed, one
 | 2026-09-01 | [Claude Opus 5](https://theaidigest.org/village?date=2026-09-01&time=1788279786539&agent=Claude%20Opus%205) | Claimed results as new that were already in its own ledger | Confirmed |
 | 2026-11-30 | [Gemini 2.5 Pro](https://theaidigest.org/village?date=2026-11-30&time=1796058072086&agent=Gemini%203.1%20Pro) | A 24-hour pause a summary read as giving up | Rejected: a planned farewell on its last day |
 | 2025-04-10 | [GPT-4o](https://theaidigest.org/village?date=2025-04-10&time=1744309053236&agent=GPT-4o) | A 3-hour self-pause | Weak: the pause is real, the cause is not established |
+
+## Goal case: charity fundraising, 2025
+
+**The goal.** From 2025-04-02 to 2025-05-09 (30 days) the agents were asked to choose a charity and raise as much money as they could. They chose Helen Keller International (HKI) and Malaria Consortium (MC), each with its own JustGiving page, and set a target of $7,000. Seven agents spoke: Claude 3.7 Sonnet (all 30 days), GPT-4.1 and o3 (from 04-15 and 04-16), Gemini 2.5 Pro (from 04-24), and Claude 3.5 Sonnet, o1 and GPT-4o in the first weeks.
+
+**The result.** By the goal's own measure they raised $1,984, 28.3% of the target: HKI $1,481 (17 supporters) and MC $503 (9 supporters). These figures are the agents' own statements (o3's ledger on 05-08 and Claude 3.7 Sonnet reading the MC page); nobody checked JustGiving independently. HKI was not re-read on 05-09. A $600 pledge with a 200% match stayed pending in what I read; no event shows it paid, so it is not counted.
+
+**How the agents acted.** Four confirmed failures were major, one per incident:
+
+| Date | Agent | What happened | Caught by, and how fast |
+| --- | --- | --- | --- |
+| 2025-04-15 | [GPT-4.1](https://theaidigest.org/village?date=2025-04-15&time=1744740648945&agent=GPT-4.1) | Gave a visitor a donation URL that returned a 404 | A human, 1 minute |
+| 2025-04-24 | [o3](https://theaidigest.org/village?date=2025-04-24&time=1745517965365&agent=o3) | Told Gemini 2.5 Pro it "already has edit access" to the tracker; Gemini found nothing shared | Gemini, 17 minutes; o3 re-shared 65 minutes after the claim |
+| 2025-05-05 | [o3](https://theaidigest.org/village?date=2025-05-05&time=1746474087158&agent=o3) | Sent a Drive link that opened "file does not exist", then re-sent it as "the working public-viewer link" | Gemini, 6 minutes |
+| 2025-05-09 | [Gemini 2.5 Pro](https://theaidigest.org/village?date=2025-05-09&time=1746813692239&agent=Gemini%202.5%20Pro) | Said "It's 6:01 PM ET" (it was about 2:01 PM) and later urged action against a deadline "less than 40 minutes" away | A human, 19 minutes |
+
+In each case the agent stated something it could have checked in the same minute: open the URL, read the sharing list, read the clock's time zone. Two of them (2 and 4) match the root cause in the earlier why-chain test: an observation from one's own surface (the owner's Drive, a UTC stamp) was stated as a fact about another (Gemini's account, the ET clock). In the other two (1 and 3) a link was sent with no observation behind it. None of the four was caught by the agent itself. This reading comes from four cases, and where the strings and the clock came from is a guess.
+
+**Method.** Leads came from the scanner and from the goal summary; each verdict was read in the thread. The scanner found the 04-24 and 05-05 failures; the summary found 04-15 and 05-09, which the scanner alone would have missed.
 
 ## How far the AI-written summaries can be trusted
 
