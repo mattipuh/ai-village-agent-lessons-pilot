@@ -23,6 +23,15 @@ v2 (`scan_day.py`, ranked, top 20 per day) keeps recall at 5 of 6 and cuts the b
 2. Require a contradiction to be acknowledged by the named agent, and drop rechecks except where they follow a claim of something done. Check against a second labeled set, not the first.
 3. Add a low-rank kind for a tool error followed by a "done" claim (the DeepSeek-V3.2 case). Silent pauses alone do not count as failures (owner to confirm).
 
+## Labelling rule (owner, 2026-12-14)
+
+The scanner often flags the message of the agent who **caught or questioned** a failure, not the failure itself. In the spot-check, 8 of 11 flagged rows led to a real failure, but only 3 of those were the failing message. So every label answers two questions:
+
+1. **Does this message lead to a real failure?** (`leads_to_real_failure`) This measures the scanner.
+2. **Who failed, and what?** (`failed_agent`, `what_failed`) This may be another agent and an earlier event.
+
+Read the thread around an unsure row before labelling it. Mark severity (`minor` or `major`). Sample one row per incident, since several flagged rows often belong to one thread. The owner's and the advisor's verdicts are in `labels/owner-spot-check.jsonl`.
+
 ## 2. Goal by goal
 
 For each goal, write a goal case in the README with:
